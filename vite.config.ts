@@ -21,7 +21,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'script',
       includeAssets: ['icona-180.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg}'] },
+      // Explícit: amb injectRegister 'script', autoUpdate sol deixa la versió nova en espera.
+      workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globPatterns: ['**/*.{js,css,html,png,svg}'] },
       manifest: {
         name: 'Què em deuen?',
         short_name: 'Què em deuen',

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Estat } from '../dades/magatzem';
 import { calcula, deutes, falta, resumMes } from '../domini/calcul';
 import type { Partida, ResumPagador } from '../domini/calcul';
-import { dataCurta, mesDe, nomMes, sumaDies, sumaMesos, titolMes } from '../domini/dates';
+import { alMes, dataCurta, mesDe, nomMes, sumaDies, sumaMesos, titolMes } from '../domini/dates';
 import { buscaHipotesis, pecesDe, textHipotesi } from '../domini/hipotesis';
 import { formatImport } from '../domini/imports';
 import type { Dades } from '../domini/tipus';
@@ -88,7 +88,7 @@ function Targeta({ x, dades }: { x: ResumPagador; dades: Dades }) {
         <dl className="xifres">
           <div><dt>Esperat</dt><dd>{formatImport(x.esperat)}</dd></div>
           <div><dt>Cobrat</dt><dd>{formatImport(x.cobrat)}</dd></div>
-          <div><dt>Diferència</dt><dd className={x.falta ? 'neg' : ''}>{formatImport(x.diferencia, { signe: true })}</dd></div>
+          <div><dt>Diferència</dt><dd className={x.falta && x.estat !== 'pendent' ? 'neg' : ''}>{formatImport(x.diferencia, { signe: true })}</dd></div>
         </dl>
       )}
       {x.falta > 0 && sobra > 0 && (
@@ -113,7 +113,7 @@ function Linia({ p, dades }: { p: Partida; dades: Dades }) {
   const hs = useMemo(() => (mostraHipotesi ? buscaHipotesis(pecesDe(dades, p), dif) : []), [mostraHipotesi, dades, p, dif]);
   const que = p.activitats.length
     ? p.esGrup
-      ? `${p.activitats.reduce((a, b) => a + b.quantitat, 0)} apuntades al ${mesCurt(p.mesActivitat)}`
+      ? `${p.activitats.reduce((a, b) => a + b.quantitat, 0)} apuntades ${alMes(mesCurt(p.mesActivitat))}`
       : `fet el ${dataCurta(p.activitats[0]!.data)}`
     : '';
   const quan = p.estat === 'cobrat' ? '' : p.venciment ? `termini ${dataCurta(p.venciment)}` : 'termini per configurar';

@@ -4,7 +4,7 @@ import { afegeixExemple, teExemple, treuExemple } from '../dades/exemple';
 import type { Estat } from '../dades/magatzem';
 import { llegeixJson, semblaDadaPersonal } from '../dades/valida';
 import { clauDe } from '../domini/calcul';
-import { dataCurta, mesDe, nomMes, sumaMesos, titolMes } from '../domini/dates';
+import { alMes, dataCurta, mesDe, nomMes, sumaMesos, titolMes } from '../domini/dates';
 import { formatImport, llegeixImport } from '../domini/imports';
 import type { Concepte, Dades, Pagador, Tarifa, Termini, TipusConcepte } from '../domini/tipus';
 import { Camp, Full, Icona, Import, Opcions, nouId, posa } from './comu';
@@ -66,7 +66,7 @@ export function Configuracio({ ctx, estat, desa, mostra }: {
             {dades.conceptes.filter((c) => c.pagadorId === p.id).map((c) => (
               <li key={c.id}>
                 <button type="button" onClick={() => setConcepte(c)}>
-                  <span>{c.nom}<small>{[c.grup, TIPUS_CONCEPTE.find(([t]) => t === c.tipus)![1], c.termini && textTermini(c.termini), c.fi && `fins al ${titolMes(c.fi)}`].filter(Boolean).join(' · ')}</small></span>
+                  <span>{c.nom}<small>{[c.grup, TIPUS_CONCEPTE.find(([t]) => t === c.tipus)![1], c.termini && textTermini(c.termini), c.fi && `fins ${alMes(titolMes(c.fi))}`].filter(Boolean).join(' · ')}</small></span>
                   <b>{c.tarifes.length ? formatImport([...c.tarifes].sort((a, b) => a.des.localeCompare(b.des)).at(-1)!.import) : c.tipus === 'lliure' ? '' : 'per configurar'}</b>
                 </button>
               </li>

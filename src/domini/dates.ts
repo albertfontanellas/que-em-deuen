@@ -36,3 +36,5 @@ const MESOS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'a
 export const nomMes = (m: number) => MESOS[m - 1] ?? '';
 export const titolMes = (mes: string) => `${nomMes(Number(mes.slice(5, 7)))} ${mes.slice(0, 4)}`;
 export const dataCurta = (data: string) => `${Number(data.slice(8))}/${Number(data.slice(5, 7))}/${data.slice(0, 4)}`;
+/** «al març», «a l'abril». */
+export const alMes = (t: string) => (/^[aeiou]/.test(t) ? `a l'${t}` : `al ${t}`);

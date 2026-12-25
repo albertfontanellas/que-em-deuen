@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { calcula, clauDe, falta, nomClau } from '../domini/calcul';
 import type { Partida } from '../domini/calcul';
-import { dataCurta, diaDelMes, mesDe, sumaMesos, titolMes } from '../domini/dates';
+import { alMes, dataCurta, diaDelMes, mesDe, sumaMesos, titolMes } from '../domini/dates';
 import { formatImport, llegeixImport } from '../domini/imports';
 import type { Cobrament, LiniaCobrament, Pagador } from '../domini/tipus';
 import type { Pestanya } from './App';
@@ -47,7 +47,7 @@ export function Cobraments({ ctx, ves }: { ctx: Context; ves: (p: Pestanya) => v
       </section>
       {obert && (
         <Full titol={obert === 'nou' ? 'Nou cobrament' : 'Edita el cobrament'} tanca={() => setObert(null)}>
-          <Formulari ctx={ctx} pagadors={pagables} original={obert === 'nou' ? undefined : obert} fet={() => setObert(null)} />
+          <Formulari key={obert === 'nou' ? 'nou' : obert.id} ctx={ctx} pagadors={pagables} original={obert === 'nou' ? undefined : obert} fet={() => setObert(null)} />
         </Full>
       )}
     </>
@@ -121,7 +121,7 @@ function Formulari({ ctx, pagadors, original, fet }: { ctx: Context; pagadors: P
 
   const fila = (p: Partida) => (
     <li key={p.id} className="fila">
-      <span>{p.nom}<small>{p.activitats.length && !p.esGrup ? `fet el ${dataCurta(p.activitats[0]!.data)}` : p.esGrup ? `fetes al ${titolMes(p.mesActivitat)}` : titolMes(p.mesCobrament)}</small></span>
+      <span>{p.nom}<small>{p.activitats.length && !p.esGrup ? `fet el ${dataCurta(p.activitats[0]!.data)}` : p.esGrup ? `fetes ${alMes(titolMes(p.mesActivitat))}` : titolMes(p.mesCobrament)}</small></span>
       <Import etiqueta={`Brut cobrat, ${p.nom}, ${titolMes(p.mesActivitat)}`} valor={valors[p.id] ?? ''} canvia={(v) => setValors({ ...valors, [p.id]: v })} />
       <button type="button" className="quadra" onClick={() => setValors({ ...valors, [p.id]: text(falta(p)) })} disabled={falta(p) === 0}>
         {formatImport(falta(p))}
@@ -136,7 +136,7 @@ function Formulari({ ctx, pagadors, original, fet }: { ctx: Context; pagadors: P
       <Camp nom="Data de cobrament">{(id) => <input id={id} type="date" value={data} max={avui} onChange={(e) => e.target.value && setData(e.target.value)} />}</Camp>
       {pagador.tipus === 'nomina' && <p className="ajuda">Escriu el brut de cada línia tal com surt a la columna «Totals», abans de la reducció del 5%.</p>}
       {visibles.length > 0 && <p className="ajuda">Toca l'import previst si quadra, o escriu el que has cobrat.</p>}
-      {ara.length > 0 && <><h3>Toca cobrar al {titolMes(mes)}</h3><ul className="files">{ara.map(fila)}</ul></>}
+      {ara.length > 0 && <><h3>Toca cobrar {alMes(titolMes(mes))}</h3><ul className="files">{ara.map(fila)}</ul></>}
       {altres.length > 0 && <><h3>Altres mesos sense cobrar</h3><ul className="files">{altres.map(fila)}</ul></>}
       {(extres.length > 0 || !visibles.length) && <h3>Altres conceptes</h3>}
       <ul className="files">

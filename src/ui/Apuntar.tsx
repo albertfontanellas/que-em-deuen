@@ -46,7 +46,7 @@ export function Apuntar({ ctx, ves }: { ctx: Context; ves: (p: Pestanya) => void
       ))}
       {edita && (
         <Full titol="Edita l'activitat" tanca={() => setEdita(null)}>
-          <Formulari ctx={ctx} original={edita} fet={() => setEdita(null)} />
+          <Formulari key={edita.id} ctx={ctx} original={edita} fet={() => setEdita(null)} />
         </Full>
       )}
     </>
