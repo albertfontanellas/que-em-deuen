@@ -220,7 +220,7 @@ function EditaConcepte({ ctx, pagadorId, original, fet }: { ctx: Context; pagado
         return { des: x.des, import: x.import!, ...(revisar ? { revisar } : {}) };
       }),
       ...(grup.trim() ? { grup: grup.trim() } : {}), ...(tipus === 'doble' ? { mesos: [...mesos].sort((a, b) => a - b) } : {}),
-      ...(t ? { termini: t } : {}), ...(fi ? { fi } : {}), ...(original?.exemple ? { exemple: true as const } : {}),
+      ...(original?.codis ? { codis: original.codis } : {}), ...(t ? { termini: t } : {}), ...(fi ? { fi } : {}), ...(original?.exemple ? { exemple: true as const } : {}),
     };
     if (await muta((d) => ({ ...d, conceptes: posa(d.conceptes, c) }), 'Concepte desat')) fet();
   };

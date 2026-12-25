@@ -37,6 +37,8 @@ export interface Concepte {
   tarifes: Tarifa[];
   /** Si hi és, substitueix el termini del pagador. */
   termini?: Termini;
+  /** Codis de la nòmina que corresponen a aquest concepte. */
+  codis?: string[];
   /** Últim mes actiu. */
   fi?: string;
   exemple?: true;
@@ -64,12 +66,21 @@ export interface LiniaCobrament {
   assignacions: Assignacio[];
 }
 
+/** Una línia llegida del PDF. L'import pot ser negatiu (reduccions). */
+export interface LiniaNomina {
+  codi: string;
+  nom: string;
+  import: Centims;
+}
+
 export interface Cobrament {
   id: string;
   data: string;
   pagadorId: string;
   linies: LiniaCobrament[];
   net?: Centims;
+  /** Totes les línies del PDF, per comparar un mes amb l'anterior. */
+  nomina?: LiniaNomina[];
   exemple?: true;
 }
 

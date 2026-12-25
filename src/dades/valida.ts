@@ -48,6 +48,10 @@ const termini = (v: unknown, on: string): Termini => {
   cal(t.tipus === 'mes', `${on}, termini`);
   return { tipus: 'mes', mesos: enter(t.mesos, 0, 24, `${on}, mesos`), dia: t.dia === null ? null : enter(t.dia, 1, 31, `${on}, dia`) };
 };
+const codi = (v: unknown, on: string): string => {
+  cal(typeof v === 'string' && /^\d{3,4}$/.test(v), `${on}, codi`);
+  return v;
+};
 const exemple = (o: Obj) => (o.exemple === true ? { exemple: true as const } : {});
 
 /** Comprova un JSON de fora i en torna una còpia neta: els camps desconeguts es descarten. */
@@ -67,6 +71,7 @@ export function validaDades(v: unknown): Dades {
         des: data(t.des, o2), import: imp(t.import, o2), ...(t.revisar === undefined ? {} : { revisar: data(t.revisar, o2) }),
       })),
       ...(c.grup === undefined ? {} : { grup: nom(c.grup, `${on}, grup`) }),
+      ...(c.codis === undefined ? {} : { codis: (cal(Array.isArray(c.codis), on), c.codis.map((x) => codi(x, on))) }),
       ...(c.mesos === undefined ? {} : { mesos: (cal(Array.isArray(c.mesos), on), c.mesos.map((m) => enter(m, 1, 12, `${on}, mesos`))) }),
       ...(c.termini === undefined ? {} : { termini: termini(c.termini, on) }),
       ...(c.fi === undefined ? {} : { fi: (cal(esMes(c.fi), `${on}, últim mes`), c.fi) }),
@@ -86,7 +91,10 @@ export function validaDades(v: unknown): Dades {
         cal(linia.assignacions.reduce((s, a) => s + a.import, 0) <= linia.brut, `${o2}, s'assigna més del que s'ha cobrat`);
         return linia;
       }),
-      ...(c.net === undefined ? {} : { net: imp(c.net, `${on}, net`) }), ...exemple(c),
+      ...(c.net === undefined ? {} : { net: imp(c.net, `${on}, net`) }),
+      ...(c.nomina === undefined ? {} : { nomina: llista(c.nomina, `${on}, línia de nòmina`, (l, o2) => ({
+        codi: codi(l.codi, o2), nom: nom(l.nom, o2), import: enter(l.import, -IMPORT_MAX, IMPORT_MAX, `${o2}, import`),
+      })) }), ...exemple(c),
     })),
   };
   for (const [que, xs] of [['pagador', d.pagadors], ['concepte', d.conceptes], ['activitat', d.activitats], ['cobrament', d.cobraments]] as const)

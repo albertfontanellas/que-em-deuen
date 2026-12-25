@@ -9,6 +9,7 @@ import type { Dades } from '../domini/tipus';
 import { Etiqueta, Icona } from './comu';
 import type { Context } from './comu';
 import type { Pestanya } from './App';
+import { LlegeixNomina } from './Nomina';
 
 const mesCurt = (mes: string) => nomMes(Number(mes.slice(5)));
 
@@ -58,6 +59,8 @@ export function Mes({ ctx, estat, ves }: { ctx: Context; estat: Estat; ves: (p: 
         )}
       </section>
 
+      <LlegeixNomina ctx={ctx} />
+
       <div className="mesos">
         <button type="button" className="rodo" aria-label="Mes anterior" onClick={() => setMes(sumaMesos(mes, -1))}><Icona nom="esquerra" /></button>
         <h2 aria-live="polite">{titolMes(mes)}<small>el que toca cobrar aquest mes</small></h2>
@@ -98,7 +101,7 @@ function Targeta({ x, dades }: { x: ResumPagador; dades: Dades }) {
         {x.partides.map((p) => <Linia key={p.id} p={p} dades={dades} />)}
         {x.senseApuntar.map((s, i) => (
           <li key={`${s.cobramentId}${i}`}>
-            <span>{s.nom}<small>cobrat, sense activitat apuntada</small></span>
+            <span>{s.nom}<small>cobrat, no ho tenies apuntat</small></span>
             <span className="dreta"><b>{formatImport(s.import)}</b></span>
           </li>
         ))}

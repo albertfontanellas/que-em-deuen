@@ -25,3 +25,8 @@ Cal una adreça HTTPS. Amb GitHub Pages:
 
 ## Còpies de seguretat
 Si esborres la icona de l'iPhone, perds les dades. Un cop al mes: **Configuració → Exporta una còpia (JSON)** → **Save to Files**.
+
+## Comprovar una nòmina
+1. A **Apuntar**, entra les guàrdies i els PEQ del mes anterior.
+2. A **Mes**, toca **Comprova una nòmina (PDF)** i tria el PDF des de **Files**.
+3. Llegeix la resposta i toca **Desa la nòmina**.

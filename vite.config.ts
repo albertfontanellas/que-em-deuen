@@ -22,7 +22,7 @@ export default defineConfig({
       injectRegister: 'script',
       includeAssets: ['icona-180.png'],
       // Explícit: amb injectRegister 'script', autoUpdate sol deixa la versió nova en espera.
-      workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globPatterns: ['**/*.{js,css,html,png,svg}'] },
+      workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globPatterns: ['**/*.{js,mjs,css,html,png,svg}'] },
       manifest: {
         name: 'Què em deuen?',
         short_name: 'Què em deuen',

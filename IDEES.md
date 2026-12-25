@@ -4,7 +4,6 @@ No programar res d'això sense que l'usuari ho demani.
 
 - Despeses
 - Gastos comuns
-- Lectura automàtica de nòmines en PDF
 - Calendari
 - Pagaments
 - Publicació a l'App Store

@@ -20,6 +20,8 @@ Parla sempre en català, a la interfície i a la conversa.
 - Els conceptes amb el mateix **grup** (p. ex. «400 Guàrdies») es comparen sumats, en una sola partida per mes d'activitat.
 - El mes de la pantalla és el mes **en què toca cobrar**: a la nòmina de març hi ha les guàrdies de febrer.
 - Un cobrament té línies. Cada línia s'assigna a partides concretes; si no se n'indica cap, va a les que vencen el mateix mes.
+- **Nòmina en PDF** (`nomina.ts`, `pdf.ts`): es llegeix al dispositiu i només en surten codi, nom i import de cada línia.
+  Si les línies no sumen el «TOTAL MERITAT», es rebutja. Si no hi ha guàrdies apuntades, no es diu mai «tot quadra».
 - A les nòmines es compara abans de la reducció del 5% (línies 592 i similars), que l'app no calcula.
 - Estats: `pendent`, `cobrat`, `cobrat de menys`, `endarrerit`. Una nòmina curta és «cobrat de menys» de seguida;
   a la resta, un cobrament parcial és «pendent» fins que venç el termini.

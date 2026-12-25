@@ -36,6 +36,15 @@ input[type='date'] { text-align: left; }
 .destructiu { background: var(--vermell); color: var(--fons); }
 .mes-opcions summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 600; cursor: pointer; }
 .mes-opcions > * + * { margin-top: 0.75rem; }
+.gran { font-size: 1.3rem; }
+.tria { justify-content: space-between; text-align: left; min-height: 56px; }
+.veredicte { padding: 1.1rem; border-radius: 16px; } .veredicte strong { font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.02em; }
+.v-be { background: var(--verd-f); color: var(--verd); } .v-falta { background: var(--vermell-f); color: var(--vermell); } .v-info { background: var(--ambre-f); color: var(--ambre); }
+.veredicte p { margin-top: 0.4rem; color: var(--tinta); }
+.punts { display: grid; gap: 0.75rem; } .punts > li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; }
+.p-be > .icona { color: var(--verd); } .p-falta > .icona { color: var(--vermell); } .p-info > .icona { color: var(--suau); }
+.punts .hipotesi { margin-top: 0.4rem; }
+.altra { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; }
 .enllac { padding: 0 0.25rem; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .centre { justify-self: center; }
 .rodo { width: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); flex: none; }

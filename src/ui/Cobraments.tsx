@@ -5,6 +5,7 @@ import { alMes, dataCurta, diaDelMes, mesDe, sumaMesos, titolMes } from '../domi
 import { formatImport, llegeixImport } from '../domini/imports';
 import type { Cobrament, Dades, LiniaCobrament, Pagador } from '../domini/tipus';
 import type { Pestanya } from './App';
+import { LlegeixNomina } from './Nomina';
 import { Camp, Full, Icona, Import, Opcions, nouId, posa } from './comu';
 import type { Context } from './comu';
 
@@ -28,7 +29,8 @@ export function Cobraments({ ctx, ves }: { ctx: Context; ves: (p: Pestanya) => v
   return (
     <>
       <h1>Què has cobrat?</h1>
-      <button type="button" className="principal" onClick={() => setObert('nou')}><Icona nom="apuntar" />Apunta un cobrament</button>
+      <LlegeixNomina ctx={ctx} />
+      <button type="button" className="secundari" onClick={() => setObert('nou')}><Icona nom="apuntar" />Apunta un cobrament a mà</button>
       <section className="llista">
         <ul>
           {llista.map((c) => (
@@ -113,7 +115,7 @@ function Formulari({ ctx, pagadors, original, fet }: { ctx: Context; pagadors: P
     }
     const c: Cobrament = {
       id: original?.id ?? nouId(), data, pagadorId, linies: [...linies.values()],
-      ...(netCents === undefined || netCents === null ? {} : { net: netCents }), ...(original?.exemple ? { exemple: true as const } : {}),
+      ...(netCents === undefined || netCents === null ? {} : { net: netCents }), ...(original?.nomina ? { nomina: original.nomina } : {}), ...(original?.exemple ? { exemple: true as const } : {}),
     };
     const ok = await muta((d) => ({ ...d, cobraments: posa(d.cobraments, c) }), `Cobrament de ${formatImport(suma)} desat`);
     setDesant(false);
