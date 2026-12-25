@@ -3,7 +3,7 @@ import { calcula, clauDe, falta, nomClau } from '../domini/calcul';
 import type { Partida } from '../domini/calcul';
 import { alMes, dataCurta, diaDelMes, mesDe, sumaMesos, titolMes } from '../domini/dates';
 import { formatImport, llegeixImport } from '../domini/imports';
-import type { Cobrament, LiniaCobrament, Pagador } from '../domini/tipus';
+import type { Cobrament, Dades, LiniaCobrament, Pagador } from '../domini/tipus';
 import type { Pestanya } from './App';
 import { Camp, Full, Icona, Import, Opcions, nouId, posa } from './comu';
 import type { Context } from './comu';
@@ -54,17 +54,18 @@ export function Cobraments({ ctx, ves }: { ctx: Context; ves: (p: Pestanya) => v
   );
 }
 
-/** La nòmina porta data de final de mes: es proposa l'última que ja ha passat. */
-const dataInicial = (p: Pagador, avui: string) => {
-  const fi = diaDelMes(mesDe(avui), null);
-  return p.tipus !== 'nomina' || fi === avui ? avui : diaDelMes(sumaMesos(mesDe(avui), -1), null);
+/** La nòmina porta data de final de mes: si la del mes passat encara no quadra, es proposa aquella. */
+const dataInicial = (d: Dades, p: Pagador, avui: string) => {
+  const passat = sumaMesos(mesDe(avui), -1);
+  const falten = calcula(d, avui).partides.some((x) => x.pagadorId === p.id && x.mesCobrament === passat && falta(x) > 0);
+  return p.tipus === 'nomina' && falten ? diaDelMes(passat, null) : avui;
 };
 
 function Formulari({ ctx, pagadors, original, fet }: { ctx: Context; pagadors: Pagador[]; original?: Cobrament; fet: () => void }) {
   const { dades, avui, muta } = ctx;
   const [pagadorId, setPagadorId] = useState(original?.pagadorId ?? pagadors[0]!.id);
   const pagador = pagadors.find((p) => p.id === pagadorId)!;
-  const [data, setData] = useState(original?.data ?? dataInicial(pagador, avui));
+  const [data, setData] = useState(original?.data ?? dataInicial(dades, pagador, avui));
   const [net, setNet] = useState(original?.net === undefined ? '' : text(original.net));
   /** Imports escrits, per partida. */
   const [valors, setValors] = useState<Record<string, string>>(() =>
@@ -131,14 +132,14 @@ function Formulari({ ctx, pagadors, original, fet }: { ctx: Context; pagadors: P
 
   return (
     <form className="formulari" onSubmit={(e) => { e.preventDefault(); void desa(); }}>
-      <Opcions nom="Pagador" valor={pagadorId} opcions={pagadors.map((p) => [p.id, p.nom] as const)} bloquejat={!!original}
-        canvia={(id) => { setPagadorId(id); setData(dataInicial(pagadors.find((p) => p.id === id)!, avui)); setValors({}); setExtres([]); setNet(''); }} />
+      {pagadors.length > 1 && <Opcions nom="Pagador" valor={pagadorId} opcions={pagadors.map((p) => [p.id, p.nom] as const)} bloquejat={!!original}
+        canvia={(id) => { setPagadorId(id); setData(dataInicial(dades, pagadors.find((p) => p.id === id)!, avui)); setValors({}); setExtres([]); setNet(''); }} />}
       <Camp nom="Data de cobrament">{(id) => <input id={id} type="date" value={data} max={avui} onChange={(e) => e.target.value && setData(e.target.value)} />}</Camp>
-      {pagador.tipus === 'nomina' && <p className="ajuda">Escriu el brut de cada línia tal com surt a la columna «Totals», abans de la reducció del 5%.</p>}
-      {visibles.length > 0 && <p className="ajuda">Toca l'import previst si quadra, o escriu el que has cobrat.</p>}
+      {visibles.length > 0 && <p className="ajuda">Si l'import del botó és el mateix que hi ha a la nòmina, toca'l. Si no, escriu el de la nòmina.</p>}
+      {!visibles.length && <p className="ajuda">No hi ha res previst fins a aquesta data. Si has cobrat alguna cosa, afegeix-la aquí sota.</p>}
       {ara.length > 0 && <><h3>Toca cobrar {alMes(titolMes(mes))}</h3><ul className="files">{ara.map(fila)}</ul></>}
       {altres.length > 0 && <><h3>Altres mesos sense cobrar</h3><ul className="files">{altres.map(fila)}</ul></>}
-      {(extres.length > 0 || !visibles.length) && <h3>Altres conceptes</h3>}
+      {extres.length > 0 && <h3>Altres conceptes</h3>}
       <ul className="files">
         {extres.map((x, i) => (
           <li key={i} className="fila">
@@ -150,8 +151,12 @@ function Formulari({ ctx, pagadors, original, fet }: { ctx: Context; pagadors: P
           </li>
         ))}
       </ul>
+      <details className="mes-opcions" open={!visibles.length || net !== '' || undefined}>
+      <summary>Més opcions</summary>
+      {pagador.tipus === 'nomina' && <p className="ajuda">Escriu sempre el brut de la columna «Totals», abans de la reducció del 5%.</p>}
       <button type="button" className="secundari" onClick={() => setExtres([...extres, { clau: claus[0]![0], valor: '' }])}>Afegeix un altre concepte</button>
       <Camp nom="Net rebut (opcional)" ajuda="Només es desa. No es compara mai.">{(id) => <Import id={id} valor={net} canvia={setNet} placeholder="" />}</Camp>
+      </details>
       {malament && <p className="avis">Hi ha un import que no entenc. Escriu-lo així: 123,45</p>}
       {data > avui && <p className="avis">La data no pot ser futura.</p>}
       <button className="principal" disabled={!valid || desant}>Desa {suma > 0 && formatImport(suma)}</button>

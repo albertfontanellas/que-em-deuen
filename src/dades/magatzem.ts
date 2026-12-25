@@ -11,7 +11,7 @@ export interface Estat {
   /** Dades d'abans de l'última importació, per poder-la desfer. */
   anterior: Dades | null;
 }
-const inicial = (): Estat => ({ dades: dadesBuides(), ultimaCopia: null, anterior: null });
+export const inicial = (): Estat => ({ dades: dadesBuides(), ultimaCopia: null, anterior: null });
 
 const obre = () =>
   new Promise<IDBDatabase>((ok, ko) => {

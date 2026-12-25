@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { aCsv } from '../dades/csv';
 import { afegeixExemple, teExemple, treuExemple } from '../dades/exemple';
 import type { Estat } from '../dades/magatzem';
+import { inicial } from '../dades/magatzem';
 import { llegeixJson, semblaDadaPersonal } from '../dades/valida';
 import { clauDe } from '../domini/calcul';
 import { alMes, dataCurta, mesDe, nomMes, sumaMesos, titolMes } from '../domini/dates';
@@ -35,6 +36,7 @@ export function Configuracio({ ctx, estat, desa, mostra }: {
   const [concepte, setConcepte] = useState<Concepte | { pagadorId: string } | null>(null);
   const [importar, setImportar] = useState<Dades | null>(null);
   const [error, setError] = useState('');
+  const [esborrar, setEsborrar] = useState(false);
   const fitxer = useRef<HTMLInputElement>(null);
 
   const exporta = async (que: 'json' | 'csv') => {
@@ -93,7 +95,17 @@ export function Configuracio({ ctx, estat, desa, mostra }: {
         {teExemple(dades)
           ? <button type="button" className="perill" onClick={() => void muta(treuExemple, "Dades d'exemple esborrades")}>Esborra les dades d'exemple</button>
           : <button type="button" className="secundari" onClick={() => void muta((d) => afegeixExemple(d, avui), "Dades d'exemple carregades")}>Prova amb dades d'exemple</button>}
+        <button type="button" className="perill" onClick={() => setEsborrar(true)}>Esborra-ho tot i comença de zero</button>
       </section>
+      {esborrar && (
+        <Full titol="Esborrar-ho tot?" tanca={() => setEsborrar(false)}>
+          <div className="formulari">
+            <p>S'esborraran els pagadors, els preus, {dades.activitats.length} activitats i {dades.cobraments.length} cobraments d'aquest dispositiu. No es pot desfer.</p>
+            <button type="button" className="principal destructiu" onClick={() => void desa(inicial).then((ok) => { if (ok) { setEsborrar(false); mostra('Tot esborrat'); } })}>Esborra-ho tot</button>
+            <button type="button" className="secundari" onClick={() => setEsborrar(false)}>Cancel·la</button>
+          </div>
+        </Full>
+      )}
 
       {pagador && <Full titol={pagador === 'nou' ? 'Nou pagador' : 'Edita el pagador'} tanca={() => setPagador(null)}><EditaPagador ctx={ctx} original={pagador === 'nou' ? undefined : pagador} fet={() => setPagador(null)} /></Full>}
       {concepte && <Full titol={'id' in concepte ? 'Edita el concepte' : 'Nou concepte'} tanca={() => setConcepte(null)}><EditaConcepte ctx={ctx} pagadorId={concepte.pagadorId} original={'id' in concepte ? concepte : undefined} fet={() => setConcepte(null)} /></Full>}

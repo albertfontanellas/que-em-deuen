@@ -111,7 +111,7 @@ function Formulari({ ctx, original, fet }: { ctx: Context; original?: Activitat;
       <div className="conceptes" role="group" aria-label="Concepte">
         {conceptes.map((c) => (
           <button key={c.id} type="button" aria-pressed={c.id === concepteId} onClick={() => tria(c)}>
-            {c.nom}<small>{dades.pagadors.find((p) => p.id === c.pagadorId)?.nom}</small>
+            {c.nom}{dades.pagadors.length > 1 && <small>{dades.pagadors.find((p) => p.id === c.pagadorId)?.nom}</small>}
           </button>
         ))}
       </div>

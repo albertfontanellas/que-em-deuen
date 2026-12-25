@@ -5,7 +5,7 @@
 2. El primer cop: `npm install`
 3. `npm run build` i després `npm run preview`
 4. Obre l'adreça que surt, normalment http://localhost:4173
-5. A **Configuració**, toca **Importa una còpia (JSON)** i tria `privat/dades-inicials.json`,
+5. A **Configuració**, toca **Importa una còpia (JSON)** i tria `privat/preus-hospital.json`,
    o bé **Prova amb dades d'exemple**.
 6. Per aturar-la: `Ctrl + C` al Terminal.
 
@@ -20,7 +20,7 @@ Cal una adreça HTTPS. Amb GitHub Pages:
 4. Obre l'adreça amb **Safari** a l'iPhone.
 5. Toca **Share** (quadrat amb fletxa amunt) → **Add to Home Screen** → activa **Open as Web App**, si surt → **Add**.
 6. Obre-la des de la icona nova. Fes-ho **abans** d'entrar dades: la pestanya de Safari i l'app no comparteixen dades.
-7. Passa't `dades-inicials.json` per AirDrop i desa'l a **Files**. A l'app: **Configuració → Importa una còpia (JSON)**.
+7. Passa't `preus-hospital.json` per AirDrop i desa'l a **Files**. A l'app: **Configuració → Importa una còpia (JSON)**.
 8. Prova-la en **Airplane Mode** per veure que funciona sense connexió.
 
 ## Còpies de seguretat
